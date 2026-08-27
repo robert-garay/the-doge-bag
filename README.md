@@ -6,9 +6,13 @@ A Game Boy Advance cartoon-biography platformer. You play **Elon**. Collect Doge
 
 This is an unofficial fan parody. It is not affiliated with, endorsed by, or associated with Elon Musk, Tesla, SpaceX, PayPal, xAI, Dogecoin, or the U.S. government.
 
-## PR1 — Hello `.gba`
+## Play (current)
 
-Boots a Mode 0 title screen with the disclaimer baked into a regular background, embeds `SRAM_Vnnn`, and logs IWRAM use.
+**Start** on the title → placeholder stage (EWRAM heap). **Start** again → title.
+
+## Hello `.gba`
+
+Boots a Mode 0 title screen with the disclaimer baked into a regular background, embeds `SRAM_Vnnn`, and logs IWRAM use. Scene objects live in EWRAM (`unique_ptr` after `bn::core::init`).
 
 ### Build (macOS)
 

@@ -176,32 +176,61 @@ def write_bmp8(path: Path, px: list[list[int]], palette: list[tuple[int, int, in
     path.write_bytes(out)
 
 
-def main() -> None:
+PALETTE_GARAGE = [
+    (255, 0, 255),  # 0 transparent
+    (16, 32, 16),   # 1 CRT green-black
+    (80, 216, 72),  # 2 green title
+    (200, 232, 160),  # 3 cream
+    (96, 144, 88),  # 4 dim
+    (248, 200, 48),  # 5 amber
+    (216, 160, 48),  # 6 coin
+    (88, 56, 24),    # 7 outline
+    (8, 24, 8),      # 8 deeper green
+]
+
+
+def write_screen(path: Path, palette: list[tuple[int, int, int]], heading: str,
+                 lines: list[tuple[int, str, int]], coin: bool) -> None:
     px = [[1 for _ in range(WIDTH)] for _ in range(HEIGHT)]
-    # Slightly darker top bar so the title sits on a lamp-lit desk, not void.
     for y in range(VISIBLE_Y0, VISIBLE_Y0 + 28):
         for x in range(VISIBLE_X0, VISIBLE_X0 + VISIBLE_W):
             px[y][x] = 8
-
-    title = "THE DOGE BAG"
-    blit_text(px, center_x(title, 2), VISIBLE_Y0 + 8, title, 2, scale=2)
-    draw_coin(px, VISIBLE_X0 + VISIBLE_W - 16, VISIBLE_Y0 + 16)
-
-    # Legal block is all-caps: 5x7 mixed-case 'g'/'s' smear on a GBA.
-    lines = [
-        (VISIBLE_Y0 + 48, "AN UNOFFICIAL FAN PARODY", 3),
-        (VISIBLE_Y0 + 64, "NOT AFFILIATED WITH, ENDORSED BY,", 4),
-        (VISIBLE_Y0 + 76, "OR ASSOCIATED WITH ELON MUSK,", 4),
-        (VISIBLE_Y0 + 88, "TESLA, SPACEX, PAYPAL, XAI,", 4),
-        (VISIBLE_Y0 + 100, "DOGECOIN, OR THE U.S. GOVERNMENT", 4),
-        (VISIBLE_Y0 + 128, "PRESS START", 5),
-    ]
+    blit_text(px, center_x(heading, 2), VISIBLE_Y0 + 8, heading, 2, scale=2)
+    if coin:
+        draw_coin(px, VISIBLE_X0 + VISIBLE_W - 16, VISIBLE_Y0 + 16)
     for y, text, color in lines:
         blit_text(px, center_x(text), y, text, color)
+    write_bmp8(path, px, palette)
+    print(f"wrote {path} ({path.stat().st_size} bytes)")
 
-    dest = Path(__file__).resolve().parents[1] / "graphics" / "title.bmp"
-    write_bmp8(dest, px, PALETTE)
-    print(f"wrote {dest} ({dest.stat().st_size} bytes)")
+
+def main() -> None:
+    gfx = Path(__file__).resolve().parents[1] / "graphics"
+    write_screen(
+        gfx / "title.bmp",
+        PALETTE,
+        "THE DOGE BAG",
+        [
+            (VISIBLE_Y0 + 48, "AN UNOFFICIAL FAN PARODY", 3),
+            (VISIBLE_Y0 + 64, "NOT AFFILIATED WITH, ENDORSED BY,", 4),
+            (VISIBLE_Y0 + 76, "OR ASSOCIATED WITH ELON MUSK,", 4),
+            (VISIBLE_Y0 + 88, "TESLA, SPACEX, PAYPAL, XAI,", 4),
+            (VISIBLE_Y0 + 100, "DOGECOIN, OR THE U.S. GOVERNMENT", 4),
+            (VISIBLE_Y0 + 128, "PRESS START", 5),
+        ],
+        coin=True,
+    )
+    write_screen(
+        gfx / "stage_stub.bmp",
+        PALETTE_GARAGE,
+        "STAGE STUB",
+        [
+            (VISIBLE_Y0 + 48, "PR2 EWRAM SCENE", 3),
+            (VISIBLE_Y0 + 64, "NO GAMEPLAY YET", 4),
+            (VISIBLE_Y0 + 88, "START: TITLE", 5),
+        ],
+        coin=False,
+    )
 
 
 if __name__ == "__main__":
