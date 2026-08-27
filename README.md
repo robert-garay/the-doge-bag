@@ -8,7 +8,7 @@ This is an unofficial fan parody. It is not affiliated with, endorsed by, or ass
 
 ## Play (current)
 
-**Start** on the title → placeholder stage (EWRAM heap). **Start** again → title.
+**Start** on the title → greybox test room. **A** jump, **B** run, **D-pad** move. Walk-gap then run-gap. **Start** again → title. **Select+L** logs feet/vel.
 
 ## Hello `.gba`
 

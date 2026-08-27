@@ -1,15 +1,16 @@
 #ifndef DOGE_SCENE_STAGE_HPP
 #define DOGE_SCENE_STAGE_HPP
 
+#include "bn_optional.h"
 #include "bn_regular_bg_ptr.h"
+#include "camera.hpp"
+#include "physics.hpp"
+#include "player.hpp"
 #include "scene.hpp"
 
 namespace doge
 {
 
-// Placeholder stage. The 24 KB pad is the PR2 proof: this object must
-// live on the EWRAM heap. IWRAM leftover after Butano is ~22 KB, so a
-// stack-local stage would overflow.
 class scene_stage : public scene
 {
 public:
@@ -18,10 +19,11 @@ public:
     [[nodiscard]] bn::optional<scene_id> update() final;
 
 private:
-    static constexpr int ewram_proof_bytes = 24 * 1024;
-
+    camera_2d _cam;
     bn::regular_bg_ptr _bg;
-    alignas(4) char _ewram_proof[ewram_proof_bytes];
+    collision_map _col;
+    player _player;
+    uint16_t _frames = 0;
 };
 
 }

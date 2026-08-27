@@ -23,7 +23,7 @@ int main()
     volatile char save_id_touch = SAVE_ID[0];
     (void)save_id_touch;
 
-    BN_LOG("the-doge-bag PR2");
+    BN_LOG("the-doge-bag PR3");
     BN_LOG("sizeof title: ", int(sizeof(doge::scene_title)));
     BN_LOG("sizeof stage: ", int(sizeof(doge::scene_stage)));
     BN_LOG("IWRAM static: ", bn::memory::used_static_iwram());

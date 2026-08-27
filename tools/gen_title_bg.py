@@ -220,17 +220,6 @@ def main() -> None:
         ],
         coin=True,
     )
-    write_screen(
-        gfx / "stage_stub.bmp",
-        PALETTE_GARAGE,
-        "STAGE STUB",
-        [
-            (VISIBLE_Y0 + 48, "PR2 EWRAM SCENE", 3),
-            (VISIBLE_Y0 + 64, "NO GAMEPLAY YET", 4),
-            (VISIBLE_Y0 + 88, "START: TITLE", 5),
-        ],
-        coin=False,
-    )
 
 
 if __name__ == "__main__":
